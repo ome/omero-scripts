@@ -417,7 +417,7 @@ def run_script():
                          "and Polylines. Disable this to reduce the "
                          "size of the CSV file when exporting large "
                          "numbers of ROIs"),
-            default=False),
+            default=True),
 
         scripts.String(
             "File_Name", grouping="7", default=DEFAULT_FILE_NAME,
