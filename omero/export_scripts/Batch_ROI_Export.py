@@ -396,7 +396,7 @@ def run_script():
             values=stats_options, default=default_stats),
 
         scripts.List(
-            "Channels", grouping="3.1", default=[1, 2, 3],
+            "Channels", grouping="3.1", default=[1, 2, 3, 4],
             description="Indices of Channels to measure intensity"
             ).ofType(rint(0)),
 
