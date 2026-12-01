@@ -372,8 +372,8 @@ def batch_roi_export(conn, script_params):
 def run_script():
     """The main entry point of the script, as called by the client."""
     data_types = wrap(['Screen', 'Plate', 'Project', 'Dataset', 'Image'])
-    stats_options = wrap(['None', 'All Channels',
-                          'Selected Channels (enter below)'])
+    default_stats = 'Selected Channels (enter below)'
+    stats_options = wrap([default_stats, 'None', 'All Channels'])
 
     client = scripts.client(
         'Batch_ROI_Export.py',
@@ -393,10 +393,10 @@ def run_script():
             description=("Option to measure points-count and pixel values "
                          "(min, max, sum, mean and standard deviation) "
                          "for each channel."),
-            values=stats_options, default="None"),
+            values=stats_options, default=default_stats),
 
         scripts.List(
-            "Channels", grouping="3.1", default=[1, 2, 3],
+            "Channels", grouping="3.1", default=[1, 2, 3, 4],
             description="Indices of Channels to measure intensity"
             ).ofType(rint(0)),
 
@@ -417,7 +417,7 @@ def run_script():
                          "and Polylines. Disable this to reduce the "
                          "size of the CSV file when exporting large "
                          "numbers of ROIs"),
-            default=False),
+            default=True),
 
         scripts.String(
             "File_Name", grouping="7", default=DEFAULT_FILE_NAME,
