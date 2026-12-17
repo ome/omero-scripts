@@ -788,7 +788,7 @@ See http://help.openmicroscopy.org/publish.html#figures""",
             description="The color of the scale bar.",
             default='White', values=o_colours),
 
-        version="4.4.0",
+        version="4.3.1",
         authors=["William Moore", "OME Team"],
         institutions=["University of Dundee"],
         contact="ome-users@lists.openmicroscopy.org.uk",
